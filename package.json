@@ -1,0 +1,8 @@
+{
+  "name": "mochat-baileys",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "license": "GPL-3.0-only",
+  "engines": { "node": ">=22" }
+}
