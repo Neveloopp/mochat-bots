@@ -1,0 +1,18 @@
+# export MOCHAT_SERVER="https://..." MOCHAT_TOKEN="..."
+# sen run senion/bot.sen
+use "./mochat.sen" as mochat
+
+bot := mochat.client(os.env("MOCHAT_SERVER", ""), os.env("MOCHAT_TOKEN", ""))
+
+fn manejar(u)
+    dato := get(u, "data", nil)
+    when dato != nil then
+        bot.editar(u.chatId, u.messageId, "Elegiste: {dato}", nil)
+    otherwise
+        bot.enviar(u.chatId, "Elige una opción", {
+            buttons: [[mochat.boton("Uno", "uno"), mochat.boton("Dos", "dos")]]
+        })
+    end
+end
+
+bot.escuchar(manejar)
