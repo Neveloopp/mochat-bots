@@ -1,8 +1,20 @@
 {
   "name": "mochat-baileys",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
-  "exports": "./index.mjs",
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "license": "GPL-3.0-only",
-  "engines": { "node": ">=22" }
+  "dependencies": {
+    "@signalapp/libsignal-client": "0.110.0"
+  }
 }

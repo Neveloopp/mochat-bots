@@ -1,3 +1,5 @@
 bot-key.pem
 *.pem
 .env
+bot-auth.json*
+node_modules/

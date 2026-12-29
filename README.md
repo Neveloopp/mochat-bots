@@ -1,14 +1,9 @@
 # mochat-baileys
-Bots para [Mochat](https://github.com/Neveloopp/mochat) con una API parecida a Baileys. Crea el bot con @botfather.
+Bots para Mochat con una API parecida a Baileys. Node 22+. `npm test`; ejemplos en `examples/`.
 
-    npm install github:Neveloopp/mochat-bots
-    SERVER=https://... TOKEN=... node example.mjs
+- Envía: text (+ui), poll, react, edit, delete, image, audio (ptt), video, document, sticker, buttons, sections. location y contacts salen como texto.
+- Recibe: texto, imagen, sticker, audio, vídeo, documento, encuesta y voto, reacción, edición, borrado, botones y listas. `downloadMediaMessage(m)`.
+- Grupos: groupMetadata, groupLeave. Constructores de interfaz en `src/ui.js`; comandos con `createRouter`.
+- No hay: QR, citas, estados, llamadas ni administración de grupos.
 
-## Compatible
-`ev.on('messages.upsert' | 'connection.update')`, `sendMessage` con text, edit, buttons, sections (listas), image {url}, sticker {url}; `sendPresenceUpdate('composing')`, `updateProfileName/Status`.
-
-## Todavía no
-Audio, vídeo, documentos, ubicación, contactos, encuestas, reacciones, borrado, citas, administración de grupos ni QR. Recibe solo texto y botones.
-
-## Cifrado
-ECDH P-256 + AES-256-GCM ligado al chat y al sentido; rechaza texto plano. Claves fijas (sin secreto hacia adelante) y el servidor reparte la primera clave pública. No ha pasado una auditoría externa. Guarda `bot-key.pem` en privado.
+Cifrado: Signal Protocol (libsignal 0.110.0, AGPL-3.0). Guarda `bot-auth.json` en privado. Requiere una app con soporte Signal para bots (posterior a 1.21.0).
